@@ -728,8 +728,8 @@ int main(int argc, char **argv)
 		error = 1;
 	}
 
-	fclose(fin);
-	fclose(fout);
+	if (fin) fclose(fin);
+	if (fout) fclose(fout);
 
 	bankA000_offset=0x1000;
 	act_ptr=action_lib;
