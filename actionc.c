@@ -596,7 +596,8 @@ static void usage(const char *prog)
 			"	-C	- print action library calls during compilation along with code\n"
 			"	-w	- write mem.sav (for inspection)\n"
 			"	-t	- show compilation time\n"
-			"	-l	- link with library functions used\n"
+			"	-l	- generate library with functions used (dos binary)\n"
+			"	-L	- link with library functions used (creates executable ready to run)\n"
 			"	-r	- run addr instead of init\n"
 			"	-m addr val - like SET addr=val in Action!; may be used multiple times\n",
 			prog);
@@ -673,6 +674,7 @@ int main(int argc, char **argv)
 		EIF("-w") write_mem=1; // save mem image
 		EIF("-t") show_compilation_time=1;
 		EIF("-l") do_save_library=1;
+		EIF("-L") do_save_library=2;
 		EIF("-r") generate_run_addr=1;
 		EIF("-m") 
 			uint16_t addr;
@@ -748,7 +750,49 @@ int main(int argc, char **argv)
 		
 		bankA000_offset=0x1000;
 		save_used_functions_as_executable(libname);
-		free(libname);
+
+		if (do_save_library==2)
+		{
+			
+			FILE * fi = fopen(filename_out,"r");
+			if (!fi)
+			{
+				free(libname);
+				fatal("Cannot open output filename");
+			}
+			FILE * fo = fopen(libname, "a");
+			if (!fo)
+			{
+				fclose(fi);
+				free(libname);
+				fatal("Cannot open .lib filename");
+			}
+
+			int c;
+
+
+			int lerr=0;
+			if ((c=fgetc(fi))!=0xff) lerr++;
+			if ((c=fgetc(fi))!=0xff) lerr++;
+			if (lerr) {
+				fclose (fo);
+				fclose (fi);
+				free(libname);
+				fatal("Unknown compile error (out file is corrupted)");
+			}
+
+			while ((c=fgetc(fi))!=EOF) fputc(c, fo);
+
+			fclose (fo);
+			fclose (fi);
+
+			rename(libname,filename_out);
+
+			free(libname);
+
+
+
+		}
 
 	}
 
