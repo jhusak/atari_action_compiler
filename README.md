@@ -51,15 +51,28 @@ usage:
         (have no true values) in general. Only vcount and consol (set to 7) is emulated, which is needed for Action!
         to generate bells and keyboard clicks (silent, of course). Without emulated vcount Action! loops on generating clicks :)
 
-    -t  - show compilation time.
+    -t - show compilation time.
 
-    -r  - generate run addr instead of init
+    -r - generate run addr instead of init
 
-    -l  - EXPERIMENTAL - includes dynamically built Action! library (only used functions).
+    -l - EXPERIMENTAL - save dynamically built Action! library (only used functions) with .lib extension
+
+   	-L	- link with library functions used (creates executable ready to run)
 
     -m addr val - like SET addr=val in Action!; may be used multiple times
 
         This simulates SET command. The values are set BEFORE any other activity.
+
+
+	-a	- set atari file format (0x9b = enter), default unix file format
+	-c	- print action library calls during compilation
+	-C	- print action library calls during compilation along with code
+	-w	- write mem.sav (for inspection)
+	-t	- show compilation time
+	-l	- generate binary library file with functions used
+	-L	- link with library functions used (creates executable ready to run)
+	-r	- run addr instead of init
+
 
 
 # Alpha state
